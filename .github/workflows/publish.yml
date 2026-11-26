@@ -1,0 +1,61 @@
+name: Publish to the official MCP Registry
+
+# Publishes server.json as ai.regga/regga. Runs when server.json changes, or by hand.
+# Each run makes a fresh Ed25519 key. The public half is committed to mcp-registry-auth,
+# which https://regga.ai/.well-known/mcp-registry-auth serves; the private half exists
+# only inside this run.
+
+on:
+  push:
+    branches: [main]
+    paths: ["server.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mcp-registry
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make a key and commit its public half
+        run: |
+          openssl genpkey -algorithm Ed25519 -out "$RUNNER_TEMP/key.pem"
+          PUB="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -pubout -outform DER | tail -c 32 | base64)"
+          echo "v=MCPv1; k=ed25519; p=${PUB}" > mcp-registry-auth
+          echo "PUB=${PUB}" >> "$GITHUB_ENV"
+          git config user.name "regga-registry-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add mcp-registry-auth
+          git commit -m "MCP Registry: public key for this publish run"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Wait until regga.ai serves the new key
+        run: |
+          for i in $(seq 1 40); do
+            if curl -fsS https://regga.ai/.well-known/mcp-registry-auth | grep -qF "$PUB"; then
+              echo "key is live"; exit 0
+            fi
+            sleep 15
+          done
+          echo "regga.ai never served the key"; exit 1
+
+      - name: Install mcp-publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          ./mcp-publisher --help | head -5
+
+      - name: Log in with the domain and publish
+        run: |
+          HEX="$(openssl pkey -in "$RUNNER_TEMP/key.pem" -noout -text | grep -A3 'priv:' | tail -n +2 | tr -d ' :\n')"
+          ./mcp-publisher login http --domain regga.ai --private-key "$HEX"
+          ./mcp-publisher publish
+          rm -f "$RUNNER_TEMP/key.pem"
