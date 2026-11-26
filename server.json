@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.regga/regga",
+  "title": "Regga",
+  "description": "When AI says no, take a second look",
+  "version": "1.0.6",
+  "websiteUrl": "https://regga.ai",
+  "repository": {
+    "url": "https://github.com/ben-elhayani/regga-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://regga.ai/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://regga.ai/mcp"
+    }
+  ]
+}
