@@ -1,0 +1,10 @@
+{
+  "name": "regga",
+  "version": "1.0.6",
+  "description": "When AI says no, take a second look. Checks claims that something does not exist and returns what the search found, with links.",
+  "mcpServers": {
+    "regga": {
+      "httpUrl": "https://regga.ai/mcp"
+    }
+  }
+}
