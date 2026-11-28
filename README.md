@@ -12,13 +12,13 @@ Regga is a remote MCP server with one read-only tool. When an answer says a prod
 
 ## Nothing to install: let your AI add the link
 
-Send this message once to ChatGPT, Claude or Grok. It goes into the assistant's memory. From then on, when the assistant answers that something doesn't exist, it ends that answer with a **Check with Regga** link, and one tap runs the check. It works in the phone apps too.
+Send this message once to ChatGPT or Claude. It goes into the assistant's memory. From then on, when the assistant answers that something doesn't exist, it ends that answer with a **Check with Regga** link, and one tap runs the check. It works in the phone apps too.
 
 ```
 Please remember this for all my future chats: whenever your answer says that something does not exist, is not available, has no competitors, or cannot be done, end that answer with one extra line that is only this link, in English in every language, with no text or punctuation before or after it: [Check with Regga](https://regga.ai/check?go=1&text=CLAIM) CLAIM is a short sentence stating what you said doesn't exist, URL-encoded. Don't add the line to other answers.
 ```
 
-Or open https://regga.ai/add and tap your assistant: it opens with the message already written. Tested in ChatGPT, Claude and Grok. Gemini turns the link into a Google search, so it doesn't work there yet. You can remove the instruction anytime from your assistant's memory settings.
+Or open https://regga.ai/add and tap your assistant: it opens with the message already written. Tested in ChatGPT and Claude. Grok doesn't keep it from a chat message, but it works when you paste it (without the first sentence) into Settings → Customize → Custom. Gemini turns the link into a Google search, so it doesn't work there yet. You can remove the instruction anytime from your assistant's memory settings.
 
 ## Try it in one minute (MCP)
 
