@@ -1,5 +1,7 @@
 # Regga MCP server
 
+[![MCP Badge](https://lobehub.com/badge/mcp/ben-elhayani-regga-mcp)](https://lobehub.com/mcp/ben-elhayani-regga-mcp)
+
 **When AI says no, take a second look.**
 
 AI assistants often answer "no": *there is no app for that*, *there are no competitors*, *you can't do that*. Many of those answers are wrong, because models learn from what people wrote and miss new or niche things.
